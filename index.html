@@ -6,21 +6,266 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
 		/>
+		<link rel="icon" type="image/png" href="images/js-logo.png">
+		<link rel="icon" href="favicon.ico">
 
-		<title>reveal.js</title>
+		<title>JS – Présentation</title>
 
 		<link rel="stylesheet" href="dist/reset.css" />
 		<link rel="stylesheet" href="dist/reveal.css" />
-		<link rel="stylesheet" href="dist/theme/black.css" />
+		<link rel="stylesheet" href="dist/theme/night.css" />
 
 		<!-- Theme used for syntax highlighted code -->
 		<link rel="stylesheet" href="dist/plugin/highlight/monokai.css" />
+
+		<link rel="stylesheet" href="css/custom.css">
 	</head>
 	<body>
 		<div class="reveal">
 			<div class="slides">
-				<section>Slide 1</section>
-				<section>Slide 2</section>
+
+				<section>
+					<h1>Introduction à JavaScript</h1>
+				</section>
+				
+				<section>
+					<q>Hello 👋</q>
+					<br><br>
+					<div class="flex items-center">
+						<div class="flex-1">
+							<img src="images/thibault.jpeg" alt="Thibault" width="200" class="rounded-full">
+							<h4>Thibault<br><small>Ingé Cybersécurité Cloud</small></h4>
+						</div>
+						<div class="flex-1">
+							<img src="images/romain.jpeg" alt="Romain" width="200" class="rounded-full">
+							<h4>Romain<br><small>Dev Front-End Pro</small></h4>
+						</div>
+						<div class="flex-1">
+							<img src="images/jm.jpg" alt="JM" width="200" class="rounded-full">
+							<h4>Jean-Marie<br><small>Dev Front-End Pro</small></h4>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<img src="images/js-logo.png" alt="JS" width="200"><br>
+					<div class="fragment">stands for…</div>
+					<h1 style="text-transform: initial;" class="fragment">
+						Java<span class="fragment highlight-red">Script</span>
+					</h1>
+				</section>
+
+				<section>
+					<img src="images/java-js.png" />
+				</section>
+
+				<section>
+					<q>C’est quoi la différence entre <strong>Java</strong> et <strong>JavaScript</strong> ?</q>
+				</section>
+
+				<section data-auto-animate>
+					<h2 data-id="title">1995</h2>
+					<img src="images/logo-netscape.png" alt="Netscape">
+				</section>
+
+				<section data-auto-animate>
+					<h2 data-id="title">1995</h2>
+					<img src="images/netscape-navigator-screenshot.png" alt="Netscape Navigator 2.0" width="700">
+					<aside class="notes">
+						<ul>
+							<li>Netscape et Sun Microsystems ont un partenariat pour intégrer Java</li>
+							<li>Java est perçu comme un langage conçu pour les professionnels (trop complexe pour un simple usage)</li>
+							<li>💡 : Créer un langage compagnon qui devait ressembler à Java mais être plus facile à utiliser pour les pages web</li>
+						</ul>
+					</aside>
+				</section>
+
+				<section data-auto-animate>
+					<div class="flex justify-center items-center gap-8">
+						<div class="flex-1">
+							<img src="images/brenden-eich.jpg" alt="Brenden Eich" class="rounded-full">
+							<h4>Brenden Eich</h4>
+							<small data-id="user-label">Ingénieur chez Netscape</small>
+						</div>
+						<div class="flex-2">
+							<ul class="text-sm w-100">
+								<li class="fragment mt-6">Crée en <ins>10 jours</ins> le langage <b>LiveScript</b></li>
+								<li class="fragment mt-6">
+									Est ensuite renommé en <b>JavaScript</b> pour des raisons <ins>purement marketing</ins>
+									<span class="fragment">… et la confusion naquit 🫤</span>
+								</li>
+								<li class="fragment mt-6">Standardisation en 1997 sous le nom de <b>ECMAScript</b></li>
+								<li class="fragment mt-6" data-id="ecmascript-3">1999 : ECMAScript 3<sup>ème</sup> édition</li>
+								<li class="fragment mt-6" data-id="ecmascript-5">2009 : ECMAScript 5<sup>ème</sup> édition</li>
+							</ul>
+						</div>
+					</div>
+					<aside class="notes">
+						<ul>
+							<li>Ont voulu insister sur le rôle « collaboratif » de ce langage vis-à-vis de Java et ses applets</li>
+							<li>Tenter de récupérer une partie du prestige issu du marketing de Sun autour de Java.</li>
+						</ul>
+					</aside>
+				</section>
+				
+				<section data-auto-animate>
+					<div class="flex justify-center items-center gap-8">
+						<div class="flex-1">
+							<img src="images/brenden-eich.jpg" alt="Brenden Eich" class="rounded-full">
+							<h4>Brenden Eich</h4>
+							<small data-id="user-label">Ingénieur chez Netscape</small>
+						</div>
+						<div class="flex-2">
+							<ul class="text-sm w-100">
+								<li data-id="ecmascript-3">1999 : ECMAScript 3<sup>ème</sup> édition</li>
+								<li data-id="ecmascript-5">2009 : ECMAScript 5<sup>ème</sup> édition</li>
+							</ul>
+							<p class="fragment text-xs text-left">(Fin de l’age de pierre → le JavaScript moderne)</p>
+							<ul class="text-sm w-100">
+								<li class="fragment">2015 : ECMAScript 2015 (ES6)</li>
+								<li class="fragment">2016 : ECMAScript 2016 (ES7)</li>
+								<li class="fragment">2017 : ECMAScript 2017 (ES2017)</li>
+								<li class="fragment">2018 : ECMAScript 2018 (ES2018)</li>
+								<li class="fragment">…</li>
+								<li class="fragment">2026 : ECMAScript 2026 (ES2026)</li>
+							</ul>
+						</div>
+					</div>
+					<aside class="notes">
+						<ul>
+							<li>Ont voulu insister sur le rôle « collaboratif » de ce langage vis-à-vis de Java et ses applets</li>
+							<li>Tenter de récupérer une partie du prestige issu du marketing de Sun autour de Java.</li>
+						</ul>
+					</aside>
+				</section>
+
+				<section data-auto-animate>
+					<img src="images/tc39.png" alt="TC39" width="110">
+					<p class="text-sm">
+						Comité Technique au sein d'ECMA – Rédige et fait évoluer la spécification du standard <strong>ECMAScript</strong> 
+					</p>
+					<div class="fragment text-sm mb-4">
+						<p>Les évolutions passent par des <strong>propositions</strong> discutées en public (GitHub, réunions) par des
+							délégués (navigateurs, entreprises, contributeurs).</p>
+					</div>
+					<div class="fragment text-sm mb-4" data-id="by-stage">
+						Chaque proposition avance par <strong>stages</strong> :
+					</div>
+				</section>
+
+				<section data-auto-animate>
+					<div class="text-sm mb-4" data-id="by-stage">
+						Chaque proposition avance par <strong>stages</strong> :
+					</div>
+					<div class="text-xs mb-4">
+						<div style="display: grid; width: 90%; margin: 0 auto; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr;">
+							<div class="fragment flex flex-column items-center">0 (idée)<img src="images/stage0.png" class="m-0" alt=""></div>
+							<div class="fragment flex flex-column items-center">1 (projet)<img src="images/stage1.png" class="m-0" alt=""></div>
+							<div class="fragment flex flex-column items-center">2 (brouillon)<img src="images/stage2.png" class="m-0" alt=""></div>
+							<div class="fragment flex flex-column items-center">3 (candidat)<img src="images/stage3.png" class="m-0" alt=""></div>
+							<div class="fragment flex flex-column items-center">4 (prêt)<img src="images/stage4.png" class="m-0" alt=""></div>
+						</div>
+					</div>
+					<div class="fragment text-xs m-0">
+						Les <a href="https://github.com/tc39/proposals/blob/main/finished-proposals.md" target="_blank">propositions au <strong>stage 4</strong></a> sont intégrées à la prochaine <strong>édition annuelle</strong>
+						(ES2025, ES2026, …) — d’où les nouvelles syntaxes et APIs chaque année dans les moteurs.
+					</div>
+				</section>
+
+				<!-- <section data-auto-animate>
+					<a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal" target="_blank"><img src="images/Date.png" alt=""></a>
+				</section> -->
+				
+				<section data-auto-animate>
+					<img src="images/Temporal-tiny.png" alt="">
+				</section>
+
+				<section>
+					<img src="images/Node.js.svg" alt="" width="400">
+					<p class="text-xs">(2009)</p>
+					<p class="fragment">Portage de JavaScript <strong>en dehors du navigateur !</strong></p>
+				</section>
+				
+				<section>
+					<img src="images/ecosystem.png" alt="" height="650">
+				</section>
+
+				<section>
+					<img src="images/slack.webp" alt="" width="550" class="rounded-md">
+				</section>
+
+				<section>
+					<h3 class="fragment strike">What JavaScript can do?</h3>
+					<h3 class="fragment">What Web can do with JavaScript?</h3>
+				</section>
+
+				<section>
+					<h2>Geolocation</h2>
+					<iframe
+						src="/demos/geolocation/index.html"
+						style="border: none; width: 800px; height: 380px;"
+					></iframe>
+				</section>
+
+				<section data-background-iframe="/demos/battery/index.html"
+          data-background-interactive>
+					<h2>Battery Level<br><br><br><br><br><br><br></h2>
+				</section>
+
+				<section data-background-iframe="/demos/voice/index.html"
+          data-background-interactive>
+					<h2><br><br><br>Speech Recognition<br>Speech Synthesis</h2>
+				</section>
+
+				<section data-background-iframe="/demos/photobooth/index.html"
+          data-background-interactive>
+					<h3>Camera, Video Recording<br><br><br><br><br><br><br><br><br><br></h3>
+				</section>
+
+				<section data-background-iframe="/demos/bouncing-balls/index.html"
+          data-background-interactive>
+					<h2>Canvas 2D API</h2>
+				</section>
+
+				<section data-background-iframe="/demos/game/index.html"
+          data-background-interactive>
+					<h2>Gaming<br><br><br><br><br><br><br></h2>
+				</section>
+				
+				<section data-background-iframe="/demos/three-culture/index.html"
+          data-background-interactive>
+					<h2>WebGL<br><br><br><br><br><br></h2>
+				</section>
+
+				<section>
+					<h2>Et encore beaucoup d'autres choses…</h2>
+					<a href="https://progressier.com/what-web-can-do-today" target="_blank" rel="noopener noreferrer">progressier.com/what-web-can-do-today</a>
+				</section>
+
+				<section>
+					<p class="text-sm">
+						Réalisé en <strong>une dizaine de jours</strong> pour animer des pages web, ce
+						« bricolage » expressif est devenu un <strong>écosystème industriel</strong> — outillage, tests, CI, perf,
+						sécurité — pensé pour la prod.
+					</p>
+					<p class="text-sm fragment">
+						Aujourd’hui c’est un <strong>environnement multi-plateforme</strong> : navigateur, serveur,
+						mobile, desktop, embarqué — le même langage, des runtimes et des usages très différents.
+					</p>
+					<p class="fragment mt-6"><q>Pas mal pour un langage né en urgence.</q></p>
+					<aside class="notes">Il y a de quoi sourire quand on pense que …</aside>
+				</section>
+
+				<section>
+					<h3>Bon, et qu'est-ce qu'on fait aujourd’hui ?</h3>
+				</section>
+
+				<section>
+					<img src="images/p5.png" class="rounded-xl" width="100">
+					<br/>
+					<img src="images/p5-editor.png" class="fragment">
+				</section>
+
 			</div>
 		</div>
 
@@ -28,6 +273,7 @@
 		<script src="dist/plugin/notes.js"></script>
 		<script src="dist/plugin/markdown.js"></script>
 		<script src="dist/plugin/highlight.js"></script>
+		<script src="dist/plugin/zoom.js"></script>
 		<script>
 			// More info about initialization & config:
 			// - https://revealjs.com/initialization/
@@ -35,8 +281,12 @@
 			Reveal.initialize({
 				hash: true,
 
+				transition: 'slide',
+				transitionSpeed: 'default',
+				slideNumber: "c/t",
+
 				// Learn about plugins: https://revealjs.com/plugins/
-				plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+				plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealZoom],
 			});
 		</script>
 	</body>

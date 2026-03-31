@@ -76,6 +76,7 @@
 		"build": "tsc && vite build && vite build -c vite.config.styles.ts && vite build -c plugin/highlight/vite.config.ts && vite build -c plugin/markdown/vite.config.ts && vite build -c plugin/math/vite.config.ts && vite build -c plugin/notes/vite.config.ts && vite build -c plugin/search/vite.config.ts && vite build -c plugin/zoom/vite.config.ts && node scripts/add-banner.js dist/reveal.js",
 		"package": "node scripts/zip.js",
 		"test": "node scripts/test.js",
+		"demos:pass-logo-obj": "node scripts/pass-logo-png-to-obj.mjs",
 		"react:build": "npm run --prefix react build",
 		"react:demo": "npm run --prefix react demo",
 		"react:test": "npm run --prefix react test"
@@ -109,6 +110,7 @@
 		"marked": "^17.0.4",
 		"marked-smartypants": "^1.1.11",
 		"node-qunit-puppeteer": "^2.2.1",
+		"pngjs": "^7.0.0",
 		"qunit": "^2.25.0",
 		"sass": "^1.97.3",
 		"typescript": "^5.9.3",
