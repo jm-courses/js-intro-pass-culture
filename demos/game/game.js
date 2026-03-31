@@ -5,6 +5,12 @@
 
 const MAP_W = 1536;
 const MAP_H = 901;
+/**
+ * Canvas display zoom only (`scale.zoom`): world stays MAP_W×MAP_H; coords in code unchanged.
+ * Phaser maps pointer/gamepad correctly (avoid raw CSS transform on the canvas for that).
+ * 1 = 100% size; e.g. 0.75 = 75% on screen.
+ */
+const DISPLAY_SCALE = 0.7;
 
 /** Physics: walkable colliders (x, y, width, height) — top-left origin */
 const PLATFORM_COLLIDERS = [
@@ -22,7 +28,7 @@ const PLATFORM_COLLIDERS = [
 	{ x: 246, y: 195, w: 117, h: 60 }, // OK
 	{ x: 510, y: 165, w: 118, h: 60 }, // OK
 	{ x: 735, y: 158, w: 117, h: 62 }, // OK
-	{ x: 918, y: 159, w: 117, h: 59 },  // OK
+	{ x: 918, y: 159, w: 117, h: 59 }, // OK
 	{ x: 1200, y: 154, w: 336, h: 60 },
 ];
 
@@ -51,7 +57,7 @@ const SPAWN = { x: 41, feetY: 750 };
 /** Red: sting obstacles (x, y, width, height) — top-left origin; Arcade = AABB per rect */
 const STING_RECTS = [
 	{ x: 505, y: 405, w: 43, h: 41 },
-	{ x: 462, y: 406, w: 43, h: 41 }
+	{ x: 462, y: 406, w: 43, h: 41 },
 ];
 
 /** Blue: badge */
@@ -144,7 +150,7 @@ class MainScene extends Phaser.Scene {
 		const badge = this.physics.add.staticSprite(
 			BADGE_RECT.x + BADGE_RECT.w / 2,
 			BADGE_RECT.y + BADGE_RECT.h / 2,
-			'badge',
+			'badge'
 		);
 		const badgeTex = this.textures.get('badge').getSourceImage();
 		const bw = badgeTex.width;
@@ -175,13 +181,7 @@ class MainScene extends Phaser.Scene {
 
 		this.spawnPoint = { x: SPAWN.x, y: SPAWN.feetY };
 
-		this.physics.add.collider(
-			this.player,
-			platforms,
-			null,
-			this.shouldCollideWithPlatform,
-			this,
-		);
+		this.physics.add.collider(this.player, platforms, null, this.shouldCollideWithPlatform, this);
 
 		this.physics.add.overlap(
 			this.player,
@@ -191,7 +191,7 @@ class MainScene extends Phaser.Scene {
 				this.respawn();
 			},
 			null,
-			this,
+			this
 		);
 
 		this.physics.add.overlap(
@@ -205,7 +205,7 @@ class MainScene extends Phaser.Scene {
 				this.showWin();
 			},
 			null,
-			this,
+			this
 		);
 
 		this.cursors = this.input.keyboard.createCursorKeys();
@@ -214,7 +214,10 @@ class MainScene extends Phaser.Scene {
 		this.keyD = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
 		this.keySpace = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
 
-		this.winOverlay = this.add.container(MAP_W / 2, MAP_H / 2).setDepth(100).setVisible(false);
+		this.winOverlay = this.add
+			.container(MAP_W / 2, MAP_H / 2)
+			.setDepth(100)
+			.setVisible(false);
 		const winBg = this.add.rectangle(0, 0, MAP_W + 80, MAP_H + 80, 0x000000, 0.65);
 		const winText = this.add
 			.text(0, 0, 'BRAVO ! Tu as ton pass Culture !', {
@@ -341,12 +344,17 @@ class MainScene extends Phaser.Scene {
 
 const config = {
 	type: Phaser.AUTO,
-	width: MAP_W,
-	height: MAP_H,
-	parent: 'game-container',
 	backgroundColor: '#000000',
 	pixelArt: true,
 	roundPixels: true,
+	scale: {
+		mode: Phaser.Scale.NONE,
+		parent: 'game-container',
+		width: MAP_W,
+		height: MAP_H,
+		zoom: DISPLAY_SCALE,
+		autoCenter: Phaser.Scale.CENTER_BOTH,
+	},
 	physics: {
 		default: 'arcade',
 		arcade: {

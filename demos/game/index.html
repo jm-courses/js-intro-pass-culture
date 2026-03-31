@@ -1,27 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Platformer — pass Culture</title>
-  <style>
-    body {
-      margin: 0;
-      background: #111;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-    #game-container {
-      line-height: 0;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-    }
-  </style>
-</head>
-<body>
-  <div id="game-container"></div>
-  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
-  <script src="game.js"></script>
-</body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Platformer — pass Culture</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			body {
+				margin: 0;
+				background: #2c1a2a;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				min-height: 100vh;
+				font-family: 'Montserrat', sans-serif;
+				color: #fff;
+			}
+			h1 {
+				font-size: 2rem;
+				font-weight: 600;
+				text-align: center;
+				margin-bottom: 1rem;
+			}
+			p {
+				margin: 0;
+			}
+			#game-container {
+				line-height: 0;
+				box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+			}
+		</style>
+		<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+		<script src="game.js" defer></script>
+	</head>
+	<body>
+		<h1>Aidez ce jeune étudiant à récupérer son pass Culture !</h1>
+
+		<div id="game-container"></div>
+		<p style="margin-top: 1rem">
+			◀ <span style="position: relative; top: -0.8rem">▲</span> ▶ Utilisez les touches
+			directionnelles du clavier pour vous déplacer et sauter.
+		</p>
+		<p style="display: flex; align-items: center; gap: 0.5rem">
+			<span style="font-size: 1.9rem">🎮</span> Si vous disposez d'une manette USB ou Bluetooth,
+			vous pouvez la brancher pour jouer !
+		</p>
+	</body>
 </html>

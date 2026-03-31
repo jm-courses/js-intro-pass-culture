@@ -1,0 +1,159 @@
+:root {
+	--gradient-start: #d90c60;
+	--gradient-end: #4b2d87;
+	--cta: #eb0055;
+	--surface: rgba(255, 255, 255, 0.08);
+	--border: rgba(255, 255, 255, 0.2);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+	background: linear-gradient(to bottom right, var(--gradient-start), var(--gradient-end));
+	background-attachment: fixed;
+	color: #fff;
+	font-family: 'Montserrat', sans-serif;
+}
+
+.wrap {
+	max-width: 960px;
+	margin: 0 auto;
+}
+
+header {
+	margin: 1rem 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1rem;
+}
+
+h1 {
+	font-size: 2rem;
+	font-weight: 600;
+	text-align: center;
+	margin: 0;
+	color: #fff;
+}
+
+.logo {
+	text-align: center;
+	/* margin-right: auto; */
+}
+
+.stage {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+}
+
+video {
+	display: block;
+	width: auto;
+	max-height: 360px;
+	aspect-ratio: 4/3;
+	object-fit: cover;
+	background: #000;
+	border-radius: 8px;
+}
+
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	justify-content: center;
+}
+
+button {
+	appearance: none;
+	border: none;
+	background: var(--cta);
+	color: #fff;
+	padding: 0.6rem 1.25rem;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	font-weight: 700;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+	filter: brightness(1.08);
+}
+
+button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.status {
+	font-size: 0.85rem;
+	color: #fff;
+	text-align: center;
+	margin: 0;
+}
+
+.status.error {
+	color: #ffc8c8;
+}
+
+.gallery-label {
+	font-size: 0.8rem;
+	color: #fff;
+	margin: 0 0 0.5rem 0.25rem;
+}
+
+.gallery {
+	margin-top: 1rem;
+	padding: 0.75rem 1rem 1rem;
+	border-top: 1px solid var(--border);
+}
+
+.gallery-inner {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 0.75rem;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-bottom: 0.25rem;
+	scroll-snap-type: x mandatory;
+	-webkit-overflow-scrolling: touch;
+}
+
+.gallery-inner img,
+.gallery-inner .gallery-capture {
+	flex: 0 0 auto;
+	width: 180px;
+	height: 135px;
+	object-fit: cover;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	scroll-snap-align: start;
+	background: #000;
+}
+
+.gallery-inner .gallery-capture {
+	display: block;
+}
+
+.gallery-inner:empty::after {
+	content: 'Les photos et vidéos apparaîtront ici.';
+	display: block;
+	width: 100%;
+	text-align: center;
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 0.85rem;
+	padding: 2rem 0;
+}

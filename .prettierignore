@@ -4,4 +4,4 @@ plugin/**/*.js
 test/**/*.html
 examples/**/*.md
 dist/**/*
-*.html
+/index.html
